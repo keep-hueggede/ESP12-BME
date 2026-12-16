@@ -98,12 +98,13 @@
 #define RAIN_MM_PER_TIP 0.45
 #define RAIN_STABLE_MS  100   // level must hold this long to count (filters glitches)
 
-// Batterie ueber Spannungsteiler (2x 1 MOhm + 100 nF) an BATTERY_PIN.
-// Erst auf 1 setzen, wenn der Teiler verdrahtet ist - ein offener Pin liefert Unsinn.
-#define BATTERY_ENABLED  0
+// Batterie (3x NiMH AAA, Solar-geladen) ueber Spannungsteiler (2x 1 MOhm + 100 nF)
+// an BATTERY_PIN, gemessen vor der Diode zum 5V-Pin. Ohne Teiler auf 0 setzen -
+// ein offener Pin liefert Unsinn.
+#define BATTERY_ENABLED  1
 #define BATTERY_PIN      2
 #define BATTERY_DIVIDER  2.0f
-#define BATTERY_LOW_V    2.3f   // 2x NiMH: ~1.15 V/Zelle -> seltener senden
+#define BATTERY_LOW_V    3.45f  // 3x NiMH: ~1.15 V/Zelle -> seltener senden, kein OTA
 
 // --------------------------------------------------------------------------
 // Takt
