@@ -29,7 +29,7 @@ BME280 SDA GP5 [8]  │        GP10 │ [8]  GP10       -> CC1101 SCK
 - **GP8** = Onboard-RGB-LED (WS2812), wird bei jedem Zyklus schwarz geschaltet.
 - **GP9** = BOOT-Taster; **GP26/GP27** = USB – nicht belegen.
 - **GP23/GP24** = UART0; die Konsole läuft über USB, die Pins bleiben frei.
-- **GP2** ist für die Batteriemessung reserviert (`BATTERY_ENABLED`, derzeit aus).
+- **GP2** misst die Batteriespannung über einen Teiler (`BATTERY_ENABLED`).
 
 ## Pin-Zuordnung
 
@@ -92,13 +92,32 @@ Sender und ignoriert danach fremde Sender.
 
 ## Stromversorgung
 
-- Das Modul über **USB-C** (5 V) versorgen oder alternativ 5 V an den 5V-Pin
-  (rechts 1). Die 3V3-Schiene liefert der Onboard-Regler.
+Im Betrieb aus **3x NiMH-AAA** (nur Akkus, keine Alkali-Batterien), geladen von
+einem 5-V-Mini-Solarpanel. Zum Flashen zusätzlich USB-C einstecken.
+
+```text
+ Solar +  ── D1 1N5819 ── R1 33 Ω (22 Ω + 10 Ω) ──┬── Akku +  (VBAT, 3,0–4,2 V)
+                                                   │
+                                                   ├── D2 1N5819 ── 5V (rechts 1)
+                                                   │
+                                                   └── 1 MΩ ──┬── GP2 (links 5)
+                                                              ├── 1 MΩ ─── GND
+                                                              └── 100 nF ─ GND
+ Solar −, Akku −  ─────────────────────────────────────────────────────── GND
+```
+
+- **D1** verhindert, dass sich die Akkus nachts über das Panel entladen.
+- **R1** begrenzt den Ladestrom auf ca. 25–60 mA (Erhaltungsladung).
+- **D2** hält die 5 V vom USB-Port von den Akkus fern.
+- Der Onboard-Regler macht aus 3,5–5,5 V am 5V-Pin die 3V3-Schiene.
 - Nur der 5V-Pin selbst verträgt 5 V; an die GPIOs gehört höchstens 3,3 V.
+- Die Power-LED des Boards zieht dauernd 1–3 mA – für Batteriebetrieb auslöten.
+- Unter 3,45 V meldet der Knoten nur noch alle 30 min und lädt kein Update.
 
 ## Prüfen vor dem Start
 
 1. Mit dem Multimeter an **jedem belegten GPIO gegen GND**: höchstens 3,3 V.
-2. 3V3 gegen GND: ca. 3,3 V; 5V gegen GND: ca. 5 V (bei USB-Versorgung).
+2. 3V3 gegen GND: ca. 3,3 V; 5V gegen GND: ca. 4 V (Akkus) bzw. 5 V (USB);
+   GP2 gegen GND: halbe Akkuspannung (ca. 1,8–2,1 V).
 3. Nach RESET bleibt der Knoten 30 s wach – in diesem Fenster flashen und die
    Konsole lesen.
