@@ -120,6 +120,52 @@ bleibt die 3V3-Schiene bei 3,29 V. Ab ca. 5–6 Ω Übergangswiderstand im
 Akkupfad fällt sie beim Senden unter 3,0 V, der H2 startet neu und meldet
 nichts mehr. Den Stromzweig deshalb für draußen löten, nicht stecken.
 
+### Simulation des ganzen Knotens
+
+`sim/esp-bme-node.bsc` (BetterSPICE 1.2.0) enthält Tag und Nacht, den
+GP2-Teiler, den Regenmesser an GP12 und die SCL-Leitung des BME280. Gespeichert
+ist der Nachtfall; für den Tag `PV1 g = 1000` setzen. D1/D2 sind 1N5819 aus der
+Bibliothek, Kennlinie an die Datenblattkurve angepasst (0,22 V bei 10 mA).
+Akku 72 % geladen, 25 °C, sofern nicht anders angegeben.
+
+| Fall | Ergebnis | Grenze |
+|---|---|---|
+| Tag: Panel / Ladestrom | 5,83 V, 51 mA; Akku +49 mA (≈ C/16) | – |
+| Tag: 5V-Pin max. | 3,72 V | ≤ 5,5 V |
+| Nacht: 3V3 min. (beim Senden) | 3,294 V; bei −20 °C 3,261 V | ≥ 3,0 V |
+| Nacht: mittlerer Akkustrom | 6,3 mA (Ruhe 1,9 mA, davon Power-LED 1,26 mA) | – |
+| GP2 beim Messen (8 Proben nach dem Funk) | 1,918 V → 3,837 V statt 3,850 V in Ruhe (−0,35 %) | 1,5–2,1 V |
+| GP12 Seite A / Seite B / abgezogen | 3,30 V / 0,00 V / 1,65 V (undefiniert) | < 0,83 V oder > 2,48 V |
+| SCL-Anstiegszeit 30–70 %, 100 pF | 361 ns mit 4,7 kΩ; 3,8 µs nur mit internem Pull-up | ≤ 1 µs |
+
+Schwachstellen, nach Risiko geordnet (Fehleranalyse `fmea` und Sweeps):
+
+1. **Übergangswiderstand im Akkupfad:** Ab ca. 4,2 Ω fällt die 3V3-Schiene
+   beim Senden unter 3,0 V (Brownout-Schleife). Bei schwachem Akku
+   (3,45 V = `BATTERY_LOW_V`) liegt sie schon mit guten Kontakten bei 2,998 V –
+   dann gibt es keine Reserve mehr. Kälte verschärft das (D2 fällt beim
+   Senden auf 0,44 V). Akkuhalter löten.
+2. **Keine Sicherung:** Ein Kurzschluss am 5V-Pin (z. B. C1) zieht ca. 7 A aus
+   den Zellen. Eine Sicherung oder einen PTC (250–500 mA) direkt am Akkuhalter
+   einsetzen.
+3. **Regenmesser-Kabel nass:** Werden Seite A und B gebrückt, wird 3V3 gegen
+   GND kurzgeschlossen (Schiene 0,04 V, 0,5 A aus dem Akku). Der 1-kΩ-Widerstand
+   vor GP12 schützt davor nicht. Einen Widerstand (1–10 kΩ) in die 3V3-Leitung
+   zur Seite A setzen.
+4. **Akkukontakt offen bei Sonne:** Das Panel allein trägt den Funk nicht
+   (3V3 bricht auf 1,6–1,9 V ein). Im Leerlauf steigt der 5V-Pin auf 5,53 V und
+   GP2 auf 2,86 V; in der Kälte liefert ein echtes Panel noch mehr Spannung.
+5. **Regenmesser abgezogen:** GP12 schwebt mitten im verbotenen Bereich –
+   zufällige Weckungen und Zählungen. Ein Pull-down (z. B. 100 kΩ) legt den
+   Pegel fest.
+6. **D1 durchlegiert:** Nachts fließen zusätzlich ca. 12 mA rückwärts durchs
+   Panel – mehr als der ganze Knoten braucht.
+7. **I²C ohne Pull-ups auf dem Breakout:** Die internen Pull-ups (≈ 45 kΩ) sind
+   für 100 kHz zu schwach; dann je 4,7 kΩ nach 3V3 nachrüsten.
+
+Nicht modelliert: Temperaturverhalten von Panel und NiMH-Zellen (Innenwiderstand
+steigt in der Kälte), echte Lastspitzen des H2 (hier als Stromprofil).
+
 ## Prüfen vor dem Start
 
 1. Mit dem Multimeter an **jedem belegten GPIO gegen GND**: höchstens 3,3 V.
