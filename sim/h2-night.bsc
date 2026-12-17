@@ -1,0 +1,48 @@
+{
+  "bsc": 1,
+  "name": "ESP-BME H2 at night on 3xAAA",
+  "description": "Night operation: solar off, 3xAAA through D2 (1N5819) into the SuperMini 5V pin, onboard 3.3 V LDO. Loads: power LED, WS2812 idle, wake profile every 300 s (CC1101 RX + H2 active 37 s), Thread TX burst at the end.",
+  "sim": {"dt":0.001,"speed":1,"vRange":5,"simulate":{"stop":900,"maxStep":0.02}},
+  "parts": [
+    {"id":"B1","type":"battery","variant":"nimh","pins":[[6,6],[6,10]],"p":{"cells":3,"soc":0.72,"r":0.3,"capacity_ah":0.8}},
+    {"id":"R3","type":"res","pins":[[3,6],[3,10]],"p":{"r":1000000}},
+    {"id":"R4","type":"res","pins":[[3,10],[3,14]],"p":{"r":1000000}},
+    {"id":"C3","type":"cap","pins":[[1,10],[1,14]],"p":{"c":1e-7}},
+    {"id":"D2","type":"diode","variant":"schottky","pins":[[6,2],[10,2]],"p":{"is":0.00003,"n":1.05,"rs":0.03,"bv":40,"cj0":1.1e-10}},
+    {"id":"C1","type":"cap","pins":[[14,6],[14,10]],"p":{"c":0.00001}},
+    {"id":"U1","type":"reg","pins":[[16,2],[24,2],[20,5]],"p":{"kind":"ldo","vset":3.3,"vdo":0.1,"iq":0.00004,"ilim":0.5,"rout":0.05}},
+    {"id":"C2","type":"cap","pins":[[27,6],[27,10]],"p":{"c":0.00001}},
+    {"id":"R5","type":"res","pins":[[30,2],[30,6]],"p":{"r":1000}},
+    {"id":"LED1","type":"led","pins":[[30,6],[30,10]],"p":{"color":"green"}},
+    {"id":"I1","type":"idc","pins":[[33,6],[33,2]],"p":{"i":0.0006}},
+    {"id":"I2","type":"ifunc","variant":"square","pins":[[36,6],[36,2]],"p":{"freq":0.0033333333,"ipp":0.035,"levels":"from0","duty":0.1233,"delay":5,"rise":0.001,"fall":0.001}},
+    {"id":"I3","type":"ifunc","variant":"square","pins":[[39,6],[39,2]],"p":{"freq":0.0033333333,"ipp":0.06,"levels":"from0","duty":0.001,"delay":41,"rise":0.0005,"fall":0.0005}},
+    {"id":"GND1","type":"gnd","pins":[[10,16]]}
+  ],
+  "wires": [
+    [6,2,6,4],[6,4,6,6],[3,4,6,4],[3,4,3,6],[6,10,6,16],
+    [1,10,3,10],[3,14,3,16],[1,14,1,16],
+    [10,2,14,2],[14,2,16,2],[14,2,14,6],[14,10,14,16],
+    [20,5,20,16],
+    [24,2,27,2],[27,2,27,6],[27,10,27,16],[27,2,30,2],[30,10,30,16],
+    [30,2,33,2],[33,6,33,16],[33,2,36,2],[36,6,36,16],[36,2,39,2],[39,6,39,16],
+    [1,16,3,16],[3,16,6,16],[6,16,10,16],[10,16,14,16],[14,16,20,16],[20,16,27,16],[27,16,30,16],[30,16,33,16],[33,16,36,16],[36,16,39,16]
+  ],
+  "labels": [
+    {"name":"VBAT","at":[6,4]},
+    {"name":"GP2","at":[3,10]},
+    {"name":"VIN5","at":[16,2]},
+    {"name":"V3V3","at":[24,2]}
+  ],
+  "probes": [
+    {"label":"VBAT","kind":"v","at":[6,4]},
+    {"label":"5V pin","kind":"v","at":[16,2]},
+    {"label":"3V3 rail","kind":"v","at":[24,2]},
+    {"label":"GP2","kind":"v","at":[3,10]},
+    {"label":"I battery","kind":"i","part":"B1"}
+  ],
+  "measurements": [
+    {"name":"3V3 min","kind":"min","signal":"V(V3V3)","min":3.0},
+    {"name":"I battery mean","kind":"mean","signal":"I(B1)"}
+  ]
+}

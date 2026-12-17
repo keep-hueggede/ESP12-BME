@@ -114,6 +114,12 @@ einem 5-V-Mini-Solarpanel. Zum Flashen zusätzlich USB-C einstecken.
 - Die Power-LED des Boards zieht dauernd 1–3 mA – für Batteriebetrieb auslöten.
 - Unter 3,45 V meldet der Knoten nur noch alle 30 min und lädt kein Update.
 
+Nachtbetrieb (ohne Solar) als BetterSPICE-Schaltung: `sim/h2-night.bsc`
+(`bspice tran sim/h2-night.bsc --stop 900`). Ergebnis: mit guten Kontakten
+bleibt die 3V3-Schiene bei 3,29 V. Ab ca. 5–6 Ω Übergangswiderstand im
+Akkupfad fällt sie beim Senden unter 3,0 V, der H2 startet neu und meldet
+nichts mehr. Den Stromzweig deshalb für draußen löten, nicht stecken.
+
 ## Prüfen vor dem Start
 
 1. Mit dem Multimeter an **jedem belegten GPIO gegen GND**: höchstens 3,3 V.
