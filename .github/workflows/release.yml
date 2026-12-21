@@ -15,7 +15,7 @@ jobs:
       contents: write   # create the release
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
       with:
         path: ESP-BME   # arduino-cli wants the folder named like the sketch
 
