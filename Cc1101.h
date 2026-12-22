@@ -3,6 +3,7 @@
 #pragma once
 #include <Arduino.h>
 #include <SPI.h>
+#include "driver/gpio.h"
 
 class Cc1101 {
 public:
@@ -12,6 +13,7 @@ public:
   bool begin() {
     pinMode(cs_, OUTPUT);
     digitalWrite(cs_, HIGH);
+    gpio_hold_dis((gpio_num_t)cs_);   // held since sleep()
     SPI.begin(sck_, miso_, mosi_, -1);
     // manual reset sequence (datasheet 19.1.2)
     digitalWrite(cs_, LOW);  delayMicroseconds(10);
@@ -56,11 +58,13 @@ public:
     strobe(SRX);
   }
 
-  // Power down (~200 nA) until the next begin()
+  // Power down (~200 nA) until the next begin(). A low CSN wakes the chip, so
+  // the pin is held high through the ESP's deep sleep.
   void sleep() {
     strobe(SIDLE);
     strobe(SPWD);
     SPI.end();
+    gpio_hold_en((gpio_num_t)cs_);
   }
 
   uint8_t partnum() const { return partnum_; }
