@@ -1,0 +1,164 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:abd47318-d740-4d25-be8d-e046517bd6bc",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-23T00:00:00Z",
+    "component": {
+      "type": "firmware",
+      "bom-ref": "ESP-BME",
+      "name": "ESP-BME",
+      "description": "Weather sensor firmware (ESP32-H2)",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/keep-hueggede/ESP12-BME"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "framework",
+      "bom-ref": "pkg:github/espressif/arduino-esp32@3.3.11",
+      "name": "arduino-esp32",
+      "version": "3.3.11",
+      "description": "Arduino core for the ESP32",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        }
+      ],
+      "purl": "pkg:github/espressif/arduino-esp32@3.3.11",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/espressif/arduino-esp32"
+        }
+      ]
+    },
+    {
+      "type": "framework",
+      "bom-ref": "pkg:github/espressif/esp-idf@v5.5.5",
+      "name": "esp-idf",
+      "version": "5.5.5",
+      "description": "Prebuilt with the core; contains OpenThread, mbed TLS and FreeRTOS under their own licenses",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:github/espressif/esp-idf@v5.5.5",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/espressif/esp-idf"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/adafruit/Adafruit_BME280_Library@2.3.0",
+      "name": "Adafruit BME280 Library",
+      "version": "2.3.0",
+      "description": "BME280 driver",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:github/adafruit/Adafruit_BME280_Library@2.3.0",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/adafruit/Adafruit_BME280_Library"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/adafruit/Adafruit_Sensor@1.1.15",
+      "name": "Adafruit Unified Sensor",
+      "version": "1.1.15",
+      "description": "Common sensor interface",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:github/adafruit/Adafruit_Sensor@1.1.15",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/adafruit/Adafruit_Sensor"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/adafruit/Adafruit_BusIO@1.17.4",
+      "name": "Adafruit BusIO",
+      "version": "1.17.4",
+      "description": "I2C and SPI helpers",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:github/adafruit/Adafruit_BusIO@1.17.4",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/adafruit/Adafruit_BusIO"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "ESP-BME",
+      "dependsOn": [
+        "pkg:github/espressif/arduino-esp32@3.3.11",
+        "pkg:github/adafruit/Adafruit_BME280_Library@2.3.0",
+        "pkg:github/adafruit/Adafruit_Sensor@1.1.15"
+      ]
+    },
+    {
+      "ref": "pkg:github/espressif/arduino-esp32@3.3.11",
+      "dependsOn": [
+        "pkg:github/espressif/esp-idf@v5.5.5"
+      ]
+    },
+    {
+      "ref": "pkg:github/adafruit/Adafruit_BME280_Library@2.3.0",
+      "dependsOn": [
+        "pkg:github/adafruit/Adafruit_Sensor@1.1.15",
+        "pkg:github/adafruit/Adafruit_BusIO@1.17.4"
+      ]
+    },
+    {
+      "ref": "pkg:github/espressif/esp-idf@v5.5.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:github/adafruit/Adafruit_Sensor@1.1.15",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:github/adafruit/Adafruit_BusIO@1.17.4",
+      "dependsOn": []
+    }
+  ]
+}

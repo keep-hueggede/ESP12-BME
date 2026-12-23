@@ -1,0 +1,679 @@
+{
+  "bsc": 1,
+  "labels": [
+    {
+      "name": "VBAT",
+      "at": [16, 2],
+      "dir": "u"
+    },
+    {
+      "name": "GP2",
+      "at": [18, 10],
+      "dir": "r"
+    },
+    {
+      "name": "VIN5",
+      "at": [28, 2],
+      "dir": "u"
+    },
+    {
+      "name": "V3V3",
+      "at": [36, 2],
+      "dir": "r"
+    },
+    {
+      "name": "GP12",
+      "at": [58, 8],
+      "dir": "u"
+    },
+    {
+      "name": "SCL",
+      "at": [77, 8],
+      "dir": "u"
+    }
+  ],
+  "name": "ESP-BME sensor node: power, GP2, rain gauge, I2C",
+  "parts": [
+    {
+      "id": "PV1",
+      "type": "solar",
+      "pins": [
+        [2, 6],
+        [2, 10]
+      ],
+      "p": {
+        "isc": 0.24,
+        "voc": 0.6,
+        "cells": 10,
+        "g": 0,
+        "n": 1.3,
+        "rs": 1,
+        "rsh": 300
+      }
+    },
+    {
+      "id": "R1",
+      "type": "res",
+      "pins": [
+        [6, 2],
+        [10, 2]
+      ],
+      "p": {
+        "r": 33
+      }
+    },
+    {
+      "id": "R2",
+      "type": "res",
+      "pins": [
+        [13, 2],
+        [13, 6]
+      ],
+      "p": {
+        "r": 0.1
+      }
+    },
+    {
+      "id": "B1",
+      "type": "battery",
+      "pins": [
+        [13, 6],
+        [13, 10]
+      ],
+      "p": {
+        "capacity_ah": 0.8,
+        "cells": 3,
+        "soc": 0.72,
+        "r": 0.3
+      },
+      "variant": "nimh"
+    },
+    {
+      "id": "GND1",
+      "type": "gnd",
+      "pins": [
+        [24, 16]
+      ],
+      "p": {}
+    },
+    {
+      "id": "R3",
+      "type": "res",
+      "pins": [
+        [16, 6],
+        [16, 10]
+      ],
+      "p": {
+        "r": 1000000
+      }
+    },
+    {
+      "id": "R4",
+      "type": "res",
+      "pins": [
+        [16, 10],
+        [16, 14]
+      ],
+      "p": {
+        "r": 1000000
+      }
+    },
+    {
+      "id": "C3",
+      "type": "cap",
+      "pins": [
+        [18, 10],
+        [18, 14]
+      ],
+      "p": {
+        "c": 1e-7
+      },
+      "variant": "ideal"
+    },
+    {
+      "id": "C1",
+      "type": "cap",
+      "pins": [
+        [26, 6],
+        [26, 10]
+      ],
+      "p": {
+        "c": 0.00001
+      },
+      "variant": "ideal"
+    },
+    {
+      "id": "U1",
+      "type": "reg",
+      "pins": [
+        [28, 2],
+        [36, 2],
+        [32, 5]
+      ],
+      "p": {
+        "kind": "ldo",
+        "vset": 3.3,
+        "vdo": 0.1,
+        "rout": 0.05,
+        "iq": 0.00004,
+        "ilim": 0.5
+      },
+      "variant": "ldo"
+    },
+    {
+      "id": "C2",
+      "type": "cap",
+      "pins": [
+        [38, 6],
+        [38, 10]
+      ],
+      "p": {
+        "c": 0.00001
+      },
+      "variant": "ideal"
+    },
+    {
+      "id": "R5",
+      "type": "res",
+      "pins": [
+        [41, 2],
+        [41, 6]
+      ],
+      "p": {
+        "r": 1000
+      }
+    },
+    {
+      "id": "LED1",
+      "type": "led",
+      "pins": [
+        [41, 6],
+        [41, 10]
+      ],
+      "p": {
+        "color": "green"
+      },
+      "variant": "standard"
+    },
+    {
+      "id": "I1",
+      "type": "idc",
+      "pins": [
+        [44, 6],
+        [44, 2]
+      ],
+      "p": {
+        "i": 0.0006
+      }
+    },
+    {
+      "id": "I2",
+      "type": "ifunc",
+      "pins": [
+        [47, 6],
+        [47, 2]
+      ],
+      "p": {
+        "freq": 0.0033333333,
+        "ipp": 0.035,
+        "levels": "from0",
+        "duty": 0.1233,
+        "rise": 0.001,
+        "fall": 0.001,
+        "phase": 0,
+        "delay": 5
+      },
+      "variant": "square"
+    },
+    {
+      "id": "I3",
+      "type": "ifunc",
+      "pins": [
+        [50, 6],
+        [50, 2]
+      ],
+      "p": {
+        "freq": 0.0033333333,
+        "ipp": 0.06,
+        "levels": "from0",
+        "duty": 0.001,
+        "rise": 0.0005,
+        "fall": 0.0005,
+        "phase": 0,
+        "delay": 41
+      },
+      "variant": "square"
+    },
+    {
+      "id": "D1",
+      "type": "diode",
+      "pins": [
+        [2, 2],
+        [6, 2]
+      ],
+      "p": {
+        "is": 0.0000176,
+        "n": 1.35,
+        "rs": 0.05,
+        "bv": 40,
+        "cj0": 1.1e-10,
+        "model": "1N5819"
+      },
+      "variant": "schottky"
+    },
+    {
+      "id": "D2",
+      "type": "diode",
+      "pins": [
+        [20, 2],
+        [24, 2]
+      ],
+      "p": {
+        "is": 0.0000176,
+        "n": 1.35,
+        "rs": 0.05,
+        "bv": 40,
+        "cj0": 1.1e-10,
+        "model": "1N5819"
+      },
+      "variant": "schottky"
+    },
+    {
+      "id": "S1",
+      "type": "switch",
+      "pins": [
+        [54, 2],
+        [54, 6]
+      ],
+      "p": {
+        "closed": 1,
+        "ron": 0.1
+      }
+    },
+    {
+      "id": "S2",
+      "type": "switch",
+      "pins": [
+        [54, 10],
+        [54, 14]
+      ],
+      "p": {
+        "closed": 0,
+        "ron": 0.1
+      }
+    },
+    {
+      "id": "R6",
+      "type": "res",
+      "pins": [
+        [54, 8],
+        [58, 8]
+      ],
+      "p": {
+        "r": 1000
+      }
+    },
+    {
+      "id": "R7",
+      "type": "res",
+      "pins": [
+        [60, 2],
+        [60, 6]
+      ],
+      "p": {
+        "r": 66000000
+      }
+    },
+    {
+      "id": "R8",
+      "type": "res",
+      "pins": [
+        [60, 10],
+        [60, 14]
+      ],
+      "p": {
+        "r": 66000000
+      }
+    },
+    {
+      "id": "R9",
+      "type": "res",
+      "pins": [
+        [74, 2],
+        [74, 6]
+      ],
+      "p": {
+        "r": 4700
+      }
+    },
+    {
+      "id": "R10",
+      "type": "res",
+      "pins": [
+        [80, 2],
+        [80, 6]
+      ],
+      "p": {
+        "r": 45000
+      }
+    },
+    {
+      "id": "V1",
+      "type": "vpulse",
+      "pins": [
+        [67, 10],
+        [67, 14]
+      ],
+      "p": {
+        "v1": 0,
+        "v2": 3.3,
+        "width": 0.000005,
+        "period": 10000,
+        "delay": 0.000001,
+        "fall": 1e-8,
+        "rise": 1e-8
+      }
+    },
+    {
+      "id": "C4",
+      "type": "cap",
+      "pins": [
+        [77, 8],
+        [77, 12]
+      ],
+      "p": {
+        "c": 1e-10
+      },
+      "variant": "ideal"
+    },
+    {
+      "id": "SW1",
+      "type": "vswitch",
+      "pins": [
+        [74, 8],
+        [74, 12],
+        [72, 9],
+        [72, 11]
+      ],
+      "p": {
+        "von": 2,
+        "voff": 1,
+        "roff": 1000000000,
+        "ron": 30
+      }
+    }
+  ],
+  "probes": [
+    {
+      "at": [16, 2],
+      "kind": "v",
+      "label": "VBAT",
+      "color": "var(--tr1)"
+    },
+    {
+      "at": [28, 2],
+      "kind": "v",
+      "label": "5V pin",
+      "color": "var(--tr2)"
+    },
+    {
+      "at": [36, 2],
+      "kind": "v",
+      "label": "3V3 rail",
+      "color": "var(--tr3)"
+    },
+    {
+      "at": [18, 10],
+      "kind": "v",
+      "label": "GP2",
+      "color": "var(--tr4)"
+    },
+    {
+      "kind": "i",
+      "label": "I battery",
+      "part": "B1",
+      "color": "var(--tr5)"
+    }
+  ],
+  "wires": [
+    [2, 6, 2, 2],
+    [10, 2, 13, 2],
+    [2, 10, 2, 16],
+    [13, 10, 13, 16],
+    [2, 16, 13, 16],
+    [13, 16, 16, 16],
+    [16, 16, 18, 16],
+    [18, 16, 24, 16],
+    [13, 2, 16, 2],
+    [16, 2, 16, 6],
+    [16, 2, 20, 2],
+    [16, 10, 18, 10],
+    [16, 14, 16, 16],
+    [18, 14, 18, 16],
+    [24, 2, 26, 2],
+    [26, 2, 26, 6],
+    [26, 2, 28, 2],
+    [26, 10, 26, 16],
+    [24, 16, 26, 16],
+    [32, 5, 32, 16],
+    [26, 16, 32, 16],
+    [36, 2, 38, 2],
+    [38, 2, 38, 6],
+    [38, 2, 41, 2],
+    [41, 2, 44, 2],
+    [44, 2, 47, 2],
+    [47, 2, 50, 2],
+    [38, 10, 38, 16],
+    [41, 10, 41, 16],
+    [44, 6, 44, 16],
+    [47, 6, 47, 16],
+    [50, 6, 50, 16],
+    [32, 16, 38, 16],
+    [38, 16, 41, 16],
+    [41, 16, 44, 16],
+    [44, 16, 47, 16],
+    [47, 16, 50, 16],
+    [50, 2, 54, 2],
+    [54, 2, 60, 2],
+    [54, 6, 54, 8],
+    [54, 8, 54, 10],
+    [58, 8, 60, 8],
+    [60, 6, 60, 8],
+    [60, 8, 60, 10],
+    [54, 14, 54, 16],
+    [60, 14, 60, 16],
+    [50, 16, 54, 16],
+    [54, 16, 60, 16],
+    [60, 2, 74, 2],
+    [74, 2, 80, 2],
+    [74, 6, 74, 8],
+    [74, 8, 77, 8],
+    [77, 8, 80, 8],
+    [80, 6, 80, 8],
+    [67, 14, 67, 16],
+    [74, 12, 74, 16],
+    [77, 12, 77, 16],
+    [60, 16, 67, 16],
+    [67, 16, 72, 16],
+    [72, 16, 74, 16],
+    [74, 16, 77, 16],
+    [67, 10, 70, 10],
+    [70, 10, 70, 9],
+    [70, 9, 72, 9],
+    [72, 11, 72, 16]
+  ],
+  "sim": {
+    "simulate": {
+      "maxStep": 0.02,
+      "stop": 900
+    },
+    "analysis": "step"
+  },
+  "partDefs": {
+    "1N5819": {
+      "bspart": "1.0",
+      "kind": "diode.schottky",
+      "identity": {
+        "mpn": "1N5819",
+        "manufacturer": "Vishay",
+        "description": "Schottky barrier rectifier, 40 V, 1 A",
+        "aliases": [
+          "1N5819-E3/54"
+        ]
+      },
+      "package": {
+        "name": "DO-41",
+        "mounting": "tht",
+        "pins": [
+          {
+            "number": "1",
+            "name": "A",
+            "function": "anode"
+          },
+          {
+            "number": "2",
+            "name": "K",
+            "function": "cathode"
+          }
+        ],
+        "fields": {
+          "pin_count": {
+            "typ": 2,
+            "unit": ""
+          }
+        }
+      },
+      "electrical": {
+        "vf": {
+          "max": 0.6,
+          "unit": "V",
+          "conditions": {
+            "if": 1,
+            "ta": 25
+          }
+        },
+        "vrrm": {
+          "max": 40,
+          "unit": "V"
+        },
+        "if_avg": {
+          "max": 1,
+          "unit": "A"
+        },
+        "ifsm": {
+          "max": 25,
+          "unit": "A"
+        },
+        "ir": {
+          "max": 0.001,
+          "unit": "A",
+          "conditions": {
+            "vr": 40,
+            "ta": 25
+          }
+        },
+        "cj": {
+          "typ": 1.1e-10,
+          "unit": "F",
+          "conditions": {
+            "vr": 4,
+            "f": 1000000
+          },
+          "unverified": true
+        },
+        "n_ideality": {
+          "typ": 1,
+          "unit": "",
+          "unverified": true
+        },
+        "rs": {
+          "typ": 0.05,
+          "unit": "Ohm",
+          "unverified": true
+        }
+      },
+      "thermal": {
+        "theta_ja": {
+          "typ": 50,
+          "unit": "C/W",
+          "unverified": true,
+          "note": "lead length 9.5 mm"
+        },
+        "tj_max": {
+          "max": 125,
+          "unit": "C"
+        }
+      },
+      "curves": {
+        "vf_vs_if": {
+          "x": "i",
+          "x_unit": "A",
+          "y_unit": "V",
+          "points": [
+            [0.01, 0.22],
+            [0.1, 0.3],
+            [1, 0.45],
+            [3, 0.6]
+          ],
+          "conditions": {
+            "ta": 25
+          },
+          "unverified": true
+        }
+      },
+      "provenance": {
+        "author": "BetterSPICE AG5 (from published datasheet values)",
+        "created": "2026-10-18T06:00:00Z",
+        "tool": "parts/library/_src/build_library.py",
+        "datasheet": {
+          "url": "https://www.vishay.com/docs/88525/1n5817.pdf"
+        }
+      }
+    }
+  },
+  "description": "Whole ESP-BME node, saved in the night case (PV1 g=0; set g=1000 for the day case). Day: 5 V/1.5 W panel PV1 -> D1 1N5819 -> R1 33 Ohm -> 3xAAA NiMH B1; R2 = holder/contact resistance. VBAT -> D2 1N5819 -> SuperMini 5V pin -> LDO U1 (ME6211-like) -> 3V3. Loads: power LED, WS2812 idle, wake 37 s every 300 s (CC1101 RX + H2), Thread TX burst at 41 s. GP2 divider R3/R4 2x1 MOhm + C3 100 nF, ADC read at 40.9 s. Rain gauge on GP12 via R6 1 kOhm: S1 = side A (3V3), S2 = side B (GND), R7/R8 = pin leakage (both open = gauge unplugged). I2C SCL: GPIO open drain SW1 released at 6 us, R9 4.7 kOhm breakout pull-up, R10 45 kOhm internal pull-up, C4 100 pF bus (run tran 20 us for the rise time).",
+  "measurements": [
+    {
+      "kind": "min",
+      "min": 3,
+      "name": "3V3 min",
+      "signal": "V(V3V3)"
+    },
+    {
+      "kind": "max",
+      "max": 5.5,
+      "name": "5V pin max",
+      "signal": "V(VIN5)"
+    },
+    {
+      "at": 40.9,
+      "kind": "at",
+      "max": 2.1,
+      "min": 1.5,
+      "name": "GP2 at ADC read",
+      "signal": "V(GP2)"
+    },
+    {
+      "kind": "max",
+      "max": 2.1,
+      "name": "GP2 max",
+      "signal": "V(GP2)"
+    },
+    {
+      "at": 40.9,
+      "kind": "at",
+      "name": "VBAT at ADC read",
+      "signal": "V(VBAT)"
+    },
+    {
+      "kind": "final",
+      "name": "VBAT at rest",
+      "signal": "V(VBAT)"
+    },
+    {
+      "kind": "mean",
+      "name": "I battery mean",
+      "signal": "I(B1)"
+    }
+  ]
+}
