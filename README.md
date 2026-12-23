@@ -33,6 +33,9 @@ GET (idealer Endpoint für einen DB-Schreiber ert über dem OTBR).
 - CC1101 (433 MHz) → siehe `Schaltplan.md`
 - Regenmesser: Signal → GPIO12 (3 V / 0 V, jeder stabile Pegelwechsel = 1 Kippung), GND → GND
 
+Stückliste: `BOM.md`. Software-Stückliste (CycloneDX): `sbom.cdx.json`; bei neuen
+Versionen von Core oder Bibliotheken in `release.yml` mit anpassen.
+
 ## Kommunikationsarchitektur
 
 Dieses Projekt ist ein **reiner Arduino-IDE-Sketch** (`ESP-BME.ino`) mit dem
